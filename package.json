@@ -1,0 +1,1 @@
+{ "name": "break-even-calculator", "version": "1.0.0", "description": "Break-even point calculator", "license": "MIT", "author": "Faijas Thacharakkal", "private": true, "main": "breakeven.js", "scripts": { "test": "node --test" } }
