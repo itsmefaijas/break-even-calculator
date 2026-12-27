@@ -21,16 +21,32 @@
   <main>
     <section class="card">
       <div class="row">
-        <label class="field"><span>Fixed costs per month (rent, salaries, licences)</span><input id="fixed" type="number" step="any" min="0" value="1200"></label>
+        <label class="field"><span>Fixed costs per month (rent, salaries, licences)</span><input id="fixed" type="number" step="any" min="0" value="1200">
+          <small><button type="button" class="linkbtn" id="itemise">List costs one by one</button></small></label>
         <label class="field"><span>Selling price per unit (before VAT)</span><input id="price" type="number" step="any" min="0" value="5"></label>
       </div>
       <div class="row">
         <label class="field"><span>Variable cost per unit (materials, packaging, delivery)</span><input id="variable" type="number" step="any" min="0" value="2"></label>
         <label class="field"><span>Units you expect to sell (optional)</span><input id="expected" type="number" step="any" min="0" value="600"></label>
       </div>
-      <label class="field"><span>Target profit per month (optional)</span><input id="target" type="number" step="any" min="0" value="300"></label>
+      <div id="items" class="items" hidden>
+        <h3>Fixed costs, one by one</h3>
+        <div id="itemRows"></div>
+        <div class="actions"><button type="button" id="addItem">Add a cost</button></div>
+      </div>
+      <div class="row">
+        <label class="field"><span>Target profit per month (optional)</span><input id="target" type="number" step="any" min="0" value="300"></label>
+        <label class="field"><span>Working days per month</span><input id="days" type="number" step="1" min="0" value="26"></label>
+      </div>
       <p id="error" class="error" hidden></p>
       <div class="kpis" id="out"></div>
+    </section>
+    <section class="card">
+      <h2>What if prices or costs change?</h2>
+      <p class="muted">Units you must sell each month to break even.</p>
+      <table id="sens"><thead><tr><th>Change</th><th>If the price changes</th><th>If the variable cost changes</th></tr></thead><tbody></tbody></table>
+      <div class="actions"><button type="button" id="share">Copy share link</button><button type="button" id="print">Print report</button></div>
+      <p id="msg" class="muted" role="status"></p>
     </section>
     <section class="card">
       <h2>Revenue and cost</h2>

@@ -35,5 +35,30 @@
     return out;
   }
 
-  return { analyse: analyse, series: series };
+
+  /** Sum itemised fixed costs: [{ name, amount }] -> total. Bad amounts count as 0. */
+  function sumCosts(items) {
+    return (items || []).reduce(function (t, it) { var n = Number(it && it.amount); return t + (isFinite(n) && n > 0 ? n : 0); }, 0);
+  }
+
+  /** Units per working day to break even (and to hit the target, if set). */
+  function perDay(res, workingDays) {
+    var d = Number(workingDays);
+    if (!(d > 0)) return null;
+    return { breakEven: Math.ceil(res.breakEvenUnits / d - 1e-9), target: res.unitsForTarget != null ? Math.ceil(res.unitsForTarget / d - 1e-9) : null };
+  }
+
+  /**
+   * Break-even units when price or variable cost move by the given percentages.
+   * Returns rows [{ change, priceUnits, variableUnits }]; null when the change makes break-even impossible.
+   */
+  function sensitivity(o, steps) {
+    steps = steps || [-20, -10, 0, 10, 20];
+    function units(p, v) { var cm = p - v; return cm > 0 ? Math.ceil(Number(o.fixed) / cm - 1e-9) : null; }
+    return steps.map(function (c) {
+      return { change: c, priceUnits: units(o.price * (1 + c / 100), Number(o.variable)), variableUnits: units(Number(o.price), o.variable * (1 + c / 100)) };
+    });
+  }
+
+  return { analyse: analyse, series: series, sumCosts: sumCosts, perDay: perDay, sensitivity: sensitivity };
 });

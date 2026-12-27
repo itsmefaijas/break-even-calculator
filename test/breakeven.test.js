@@ -30,3 +30,21 @@ test('series crosses at break-even', () => {
   const at = s.find(p => p.units === 400);
   assert.equal(at.revenue, at.cost);
 });
+
+test('itemised fixed costs add up and skip bad rows', () => {
+  assert.equal(B.sumCosts([{ amount: 800 }, { amount: '350.5' }, { amount: 'x' }, { amount: -5 }, null]), 1150.5);
+});
+
+test('units per working day round up', () => {
+  const r = B.analyse({ fixed: 1200, price: 5, variable: 2, targetProfit: 300 });
+  assert.deepEqual(B.perDay(r, 26), { breakEven: 16, target: 20 });
+  assert.equal(B.perDay(r, 0), null);
+});
+
+test('sensitivity shows price and cost changes', () => {
+  const rows = B.sensitivity({ fixed: 1200, price: 5, variable: 2 }, [-40, 0, 10]);
+  assert.equal(rows[1].priceUnits, 400);
+  assert.equal(rows[2].priceUnits, Math.ceil(1200 / 3.5));
+  assert.equal(rows[2].variableUnits, Math.ceil(1200 / 2.8));
+  assert.equal(rows[0].priceUnits, 1200); // price 3, cm 1
+});
